@@ -1,6 +1,7 @@
 "use client";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "./Icons";
+import { SITE } from "@/lib/site";
 
 type Row = [name: string, packing: string, company: string, mrp: number];
 type Sort = "name" | "company" | "price-asc" | "price-desc";

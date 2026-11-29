@@ -11,7 +11,6 @@ const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "sw
 export const metadata: Metadata = {
   title: { default: `${SITE.name} · Pharmacy in Ajanta Colony, Meerut`, template: `%s · ${SITE.name}` },
   description: `${SITE.name} – pharmacy at Dr. Anjali's Women Wellness Centre, Meerut. Prescription medicines, OTC essentials, personal care and wellness. Browse our medicine list.`,
-  icons: { icon: "/icon.svg" },
 };
 export const viewport: Viewport = { themeColor: "#fefae0" };
 
