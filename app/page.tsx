@@ -3,6 +3,7 @@ import OpenStatus from "@/components/OpenStatus";
 import { Pill, Leaf, Heart, Sparkle, Pin, Phone, Clock } from "@/components/Icons";
 import { SITE } from "@/lib/site";
 import { loadMedicines } from "@/lib/medicines";
+import { CREDENTIALS } from "@/lib/documents";
 
 const services = [
   { icon: <Pill />, title: "Prescription medicines", text: "Genuine medicines dispensed against your doctor's prescription." },
@@ -64,7 +65,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block" id="visit">
+      <section className="block" id="licences">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="eyebrow">Licensed &amp; registered</span>
+            <h2>Genuine medicines, properly licensed</h2>
+          </div>
+          <div className="grid3">
+            {CREDENTIALS.filter((c) => c.highlight).map((c) => (
+              <div className="card trust" key={c.slug}>
+                <span className="trust-label">{c.short}</span>
+                <strong className="trust-num">{c.number}</strong>
+                <p>{c.title}</p>
+              </div>
+            ))}
+          </div>
+          <p style={{ marginTop: 24 }}>
+            <Link href="/licences" className="btn btn-ghost">View &amp; download certificates →</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="block band" id="visit">
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow">Visit us</span>

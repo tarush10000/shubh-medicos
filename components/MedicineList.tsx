@@ -1,6 +1,7 @@
 "use client";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "./Icons";
+import { SITE } from "@/lib/site";
 
 type Row = [name: string, packing: string, company: string, mrp: number];
 type Sort = "name" | "company" | "price-asc" | "price-desc";
@@ -175,8 +176,8 @@ export default function MedicineList({ items }: { items: Row[] }) {
         )}
 
         <p className="note">
-          Prices shown are MRP and may change with the latest stock. Availability is not shown here — please call
-          +91 98370 33107 to confirm. Prescription medicines are dispensed only against a valid prescription.
+          Prices shown are MRP and may change with the latest stock. Availability is not shown here — please call{" "}
+          {SITE.phone} to confirm. Prescription medicines are dispensed only against a valid prescription.
         </p>
       </div>
     </>

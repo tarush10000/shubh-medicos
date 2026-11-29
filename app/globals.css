@@ -142,3 +142,33 @@ mark { background: var(--tan); color: var(--ink); border-radius: 3px; padding: 0
   .hero { padding: 56px 0; }
   section.block { padding: 56px 0; }
 }
+
+/* Logo */
+.brand-logo { height: 46px; width: auto; display: block; }
+
+/* Trust cards (home) */
+.card.trust { display: flex; flex-direction: column; gap: 6px; }
+.trust-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--tan-deep); font-weight: 600; }
+.trust-num { font-family: var(--font-display), Georgia, serif; font-size: 22px; font-weight: 500; letter-spacing: .02em; word-break: break-all; }
+
+/* Documents page */
+.docs { display: grid; gap: 24px; }
+.doc { display: grid; grid-template-columns: 220px 1fr; gap: 28px; background: #fff9e3; border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+.doc-thumb { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; align-self: start; transition: box-shadow .2s, transform .2s; }
+.doc-thumb:hover { box-shadow: 0 10px 28px rgba(154,107,60,.25); transform: translateY(-2px); }
+.doc-thumb img { width: 100%; height: auto; display: block; }
+.doc-body h2 { font-size: 26px; margin-bottom: 14px; }
+.doc-num { display: inline-flex; flex-direction: column; gap: 2px; background: var(--mist); border: 1px solid var(--sage); border-radius: 14px; padding: 12px 18px; margin-bottom: 18px; max-width: 100%; }
+.doc-num span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--tan-deep); font-weight: 600; }
+.doc-num strong { font-size: 20px; letter-spacing: .04em; word-break: break-all; font-variant-numeric: tabular-nums; }
+.doc dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; margin: 0 0 12px; font-size: 14.5px; }
+.doc dt { color: var(--ink-soft); }
+.doc dd { margin: 0; }
+.doc-note { color: var(--ink-soft); font-size: 14px; margin: 0 0 18px; }
+.doc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+@media (max-width: 700px) {
+  .doc { grid-template-columns: 1fr; padding: 18px; }
+  .doc-thumb { max-width: 240px; }
+  .doc dl { grid-template-columns: 90px 1fr; }
+  .brand-logo { height: 38px; }
+}
