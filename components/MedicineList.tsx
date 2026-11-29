@@ -176,7 +176,7 @@ export default function MedicineList({ items }: { items: Row[] }) {
 
         <p className="note">
           Prices shown are MRP and may change with the latest stock. Availability is not shown here — please call
-          +91 98370 33107 to confirm. Prescription medicines are dispensed only against a valid prescription.
+          +91 7300843777 to confirm. Prescription medicines are dispensed only against a valid prescription.
         </p>
       </div>
     </>
