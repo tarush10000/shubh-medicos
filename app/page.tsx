@@ -80,6 +80,14 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div className="pharmacists" style={{ marginTop: 28 }}>
+            <span className="eyebrow">Our pharmacists</span>
+            <ul>
+              {SITE.pharmacists.map((p) => (
+                <li key={p.name}><strong>{p.name}</strong> <span>{p.qualification}</span></li>
+              ))}
+            </ul>
+          </div>
           <p style={{ marginTop: 24 }}>
             <Link href="/licences" className="btn btn-ghost">View &amp; download certificates →</Link>
           </p>

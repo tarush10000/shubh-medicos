@@ -26,7 +26,7 @@ export const CREDENTIALS: Credential[] = [
     authority: "Food Safety & Drug Administration, Government of Uttar Pradesh",
     issued: "07 June 2025",
     validity: "Perpetual, subject to periodic compliance assessment",
-    note: "Retail sale of drugs under Schedules C and C(1), excluding Schedule X. Registered pharmacist in charge: Mr. Muntezir (D.Pharma).",
+    note: "Retail sale of drugs under Schedules C and C(1), excluding Schedule X.",
     highlight: true,
   },
   {

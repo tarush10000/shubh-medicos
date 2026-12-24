@@ -172,3 +172,8 @@ mark { background: var(--tan); color: var(--ink); border-radius: 3px; padding: 0
   .doc dl { grid-template-columns: 90px 1fr; }
   .brand-logo { height: 38px; }
 }
+
+/* Pharmacists */
+.pharmacists { display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; background: var(--mist); border: 1px solid var(--sage); border-radius: 16px; padding: 16px 22px; margin-bottom: 28px; }
+.pharmacists ul { list-style: none; display: flex; gap: 12px 32px; flex-wrap: wrap; margin: 0; padding: 0; }
+.pharmacists li span { color: var(--tan-deep); font-size: 14px; margin-left: 6px; }

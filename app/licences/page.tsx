@@ -24,6 +24,14 @@ export default function LicencesPage() {
 
       <section className="block" style={{ paddingTop: 48 }}>
         <div className="wrap">
+          <div className="pharmacists">
+            <span className="eyebrow">Our pharmacists</span>
+            <ul>
+              {SITE.pharmacists.map((p) => (
+                <li key={p.name}><strong>{p.name}</strong> <span>{p.qualification}</span></li>
+              ))}
+            </ul>
+          </div>
           <div className="docs">
             {CREDENTIALS.map((c) => (
               <article className="doc" key={c.slug}>
