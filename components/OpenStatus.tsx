@@ -10,10 +10,10 @@ function compute(): { open: boolean; text: string } {
   const day = get("weekday");
   const mins = (parseInt(get("hour")) % 24) * 60 + parseInt(get("minute"));
   const isSun = day === "Sun";
-  if (!isSun && mins >= 540 && mins < 1110) return { open: true, text: "Open now · closes 6:30 PM" };
-  if (!isSun && mins < 540) return { open: false, text: "Closed · opens 9:00 AM" };
-  if (day === "Sat" || isSun) return { open: false, text: "Closed · opens Monday 9:00 AM" };
-  return { open: false, text: "Closed · opens tomorrow 9:00 AM" };
+  if (!isSun && mins >= 540 && mins < 1110) return { open: true, text: "Open now, until 6:30 pm" };
+  if (!isSun && mins < 540) return { open: false, text: "Closed now. Opens at 9:00 am" };
+  if (day === "Sat" || isSun) return { open: false, text: "Closed now. Opens Monday at 9:00 am" };
+  return { open: false, text: "Closed now. Opens tomorrow at 9:00 am" };
 }
 
 export default function OpenStatus() {

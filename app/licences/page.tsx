@@ -13,29 +13,19 @@ export default function LicencesPage() {
     <>
       <div className="page-head">
         <div className="wrap">
-          <span className="eyebrow">Verified &amp; registered</span>
-          <h1>Licences &amp; certificates</h1>
+          <h1>Licences and certificates</h1>
           <p>
-            {SITE.name} operates under the registrations below. View or download the original documents
-            to verify their authenticity.
+            {SITE.name} operates under the registrations below. Open or download any original document to check it.
           </p>
         </div>
       </div>
 
-      <section className="block" style={{ paddingTop: 48 }}>
+      <section className="block block-tight">
         <div className="wrap">
-          <div className="pharmacists">
-            <span className="eyebrow">Our pharmacists</span>
-            <ul>
-              {SITE.pharmacists.map((p) => (
-                <li key={p.name}><strong>{p.name}</strong> <span>{p.qualification}</span></li>
-              ))}
-            </ul>
-          </div>
           <div className="docs">
             {CREDENTIALS.map((c) => (
               <article className="doc" key={c.slug}>
-                <a className="doc-thumb" href={docUrl(c.slug)} target="_blank" rel="noopener" aria-label={`View ${c.title}`}>
+                <a className="doc-thumb" href={docUrl(c.slug)} target="_blank" rel="noopener" aria-label={`View ${c.title} (PDF, opens in a new tab)`}>
                   <Image src={thumbUrl(c.slug)} alt={`${c.title} preview`} width={400} height={560} sizes="(max-width: 700px) 90vw, 260px" />
                 </a>
                 <div className="doc-body">
@@ -51,14 +41,14 @@ export default function LicencesPage() {
                   </dl>
                   {c.note && <p className="doc-note">{c.note}</p>}
                   <div className="doc-actions">
-                    <a className="btn btn-primary" href={docUrl(c.slug)} target="_blank" rel="noopener">View PDF</a>
-                    <a className="btn btn-ghost" href={docUrl(c.slug)} download>Download</a>
+                    <a className="btn btn-primary" href={docUrl(c.slug)} target="_blank" rel="noopener">View PDF<span className="sr-only"> of {c.title}, opens in a new tab</span></a>
+                    <a className="btn btn-ghost" href={docUrl(c.slug)} download>Download<span className="sr-only"> {c.title}</span></a>
                   </div>
                 </div>
               </article>
             ))}
           </div>
-          <p className="note" style={{ marginBottom: 0 }}>
+          <p className="note">
             Premises: {SITE.address}. For any query regarding these documents, call {SITE.phone}.
           </p>
         </div>
