@@ -60,11 +60,17 @@ export default function MedicineList({ items }: { items: Row[] }) {
 
   useEffect(() => setPage(1), [dq, company, letter, sort]);
 
+  // Arriving from the home-page search box: /medicines?q=...
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) setQ(initial);
+  }, []);
+
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE));
   const view = filtered.slice((page - 1) * PAGE, page * PAGE);
   const active = !!(q || company || letter);
   const reset = () => { setQ(""); setCompany(""); setLetter(""); };
-  const go = (p: number) => { setPage(p); top.current?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const go = (p: number) => { setPage(p); top.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
 
   // compact page number list: 1 … 4 5 [6] 7 8 … 20
   const nums = useMemo(() => {
@@ -89,12 +95,12 @@ export default function MedicineList({ items }: { items: Row[] }) {
         <div className="wrap">
           <div className="controls">
             <label className="field">
-              <span className="sr-only" style={{ position: "absolute", left: -9999 }}>Search medicines</span>
+              <span className="sr-only">Search medicines</span>
               <Search />
               <input
                 className="input"
                 type="search"
-                placeholder="Search medicine or company…"
+                placeholder="Medicine or company name"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 autoComplete="off"
@@ -106,10 +112,10 @@ export default function MedicineList({ items }: { items: Row[] }) {
               {companies.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
             <select className="select" aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-              <option value="name">Name A–Z</option>
-              <option value="company">Company A–Z</option>
-              <option value="price-asc">MRP: low to high</option>
-              <option value="price-desc">MRP: high to low</option>
+              <option value="name">Name, A to Z</option>
+              <option value="company">Company, A to Z</option>
+              <option value="price-asc">MRP, lowest first</option>
+              <option value="price-desc">MRP, highest first</option>
             </select>
           </div>
           <div className="letters" role="group" aria-label="Browse by letter">
@@ -157,7 +163,7 @@ export default function MedicineList({ items }: { items: Row[] }) {
           ) : (
             <div className="empty">
               <h3>No medicines found</h3>
-              <p>Try a different spelling or clear the filters. If you can&apos;t find an item, call us — we may still be able to arrange it.</p>
+              <p>Try another spelling, or search by the salt name. If it isn&apos;t listed, call us. We can often arrange it within a day.</p>
               <button className="btn btn-ghost" onClick={reset}>Clear filters</button>
             </div>
           )}
@@ -165,19 +171,19 @@ export default function MedicineList({ items }: { items: Row[] }) {
 
         {pages > 1 && (
           <nav className="pager" aria-label="Pagination">
-            <button disabled={page === 1} onClick={() => go(page - 1)}>← Prev</button>
+            <button disabled={page === 1} onClick={() => go(page - 1)}>Previous</button>
             {nums.map((n, i) =>
               n === "…" ? <span key={`e${i}`}>…</span> : (
                 <button key={n} className={n === page ? "on" : ""} onClick={() => go(n)} aria-current={n === page ? "page" : undefined}>{n}</button>
               )
             )}
-            <button disabled={page === pages} onClick={() => go(page + 1)}>Next →</button>
+            <button disabled={page === pages} onClick={() => go(page + 1)}>Next</button>
           </nav>
         )}
 
         <p className="note">
-          Prices shown are MRP and may change with the latest stock. Availability is not shown here — please call
-          +91 7300843777 to confirm. Prescription medicines are dispensed only against a valid prescription.
+          Prices shown are MRP and can change with new stock. This list doesn&apos;t show what&apos;s on the shelf today,
+          so call <a href={SITE.phoneHref}>{SITE.phone}</a> to check. Prescription medicines are dispensed only against a valid prescription.
         </p>
       </div>
     </>

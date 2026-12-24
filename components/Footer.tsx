@@ -4,26 +4,25 @@ import { CREDENTIALS } from "@/lib/documents";
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="wrap">
+    <footer className="site-footer">
+      <div className="wrap footer-grid">
         <div>
-          <strong>{SITE.name}</strong>
-          <div className="muted">Located within Dr. Anjali&apos;s Women Wellness Centre</div>
+          <p className="footer-name">{SITE.name} <span lang="hi">{SITE.nameHindi}</span></p>
+          <p>Inside {SITE.centre}</p>
+          <p>{SITE.address}</p>
         </div>
         <div>
-          <a href={SITE.phoneHref}>{SITE.phone}</a>
-          <div className="muted">Mon – Sat, 9:00 AM – 6:30 PM</div>
+          <p><a href={SITE.phoneHref}>{SITE.phone}</a></p>
+          {SITE.hours.map((h) => <p key={h.days}>{h.days}: {h.time}</p>)}
         </div>
         <div>
           {CREDENTIALS.filter((c) => c.highlight).map((c) => (
-            <div key={c.slug}><span className="muted">{c.short}:</span> {c.number}</div>
+            <p key={c.slug}>{c.short} {c.number}</p>
           ))}
-          <Link href="/licences" className="muted" style={{ textDecoration: "underline" }}>View certificates</Link>
+          <p><Link href="/licences">View the certificates</Link></p>
         </div>
       </div>
-      <div className="wrap" style={{ marginTop: 24 }}>
-        <div className="muted">© {new Date().getFullYear()} {SITE.name}. Meerut, Uttar Pradesh.</div>
-      </div>
+      <div className="wrap footer-base">© {new Date().getFullYear()} {SITE.name}, Meerut, Uttar Pradesh</div>
     </footer>
   );
 }

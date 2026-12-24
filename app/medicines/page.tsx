@@ -13,9 +13,8 @@ export default function MedicinesPage() {
     <>
       <div className="page-head">
         <div className="wrap">
-          <span className="eyebrow">Catalogue</span>
           <h1>Medicine list</h1>
-          <p>Search by medicine or company name. Showing name, packing, company and MRP.</p>
+          <p>Search by medicine or company name to see its packing and MRP. Call us to check it&apos;s on the shelf today.</p>
         </div>
       </div>
       <MedicineList items={items as unknown as [string, string, string, number][]} />
